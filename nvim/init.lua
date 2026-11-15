@@ -91,56 +91,11 @@ for _, mapping in ipairs(common_mappings) do
 end
 
 if vim.g.vscode then
-    local mappings = {
-        { { "n", "v" }, "<leader>e",  "workbench.view.explorer" },
-        { { "n", "v" }, "<leader>m",  "workbench.action.toggleSidebarVisibility" },
-        { { "n", "v" }, "<leader>o",  "workbench.action.openRecent" },
-        { { "n", "v" }, "<leader>q",  "workbench.action.quickTextSearch" },
-        { { "n" },      "<leader>ff", "actions.find" },
-        { { "n" },      "<leader>fr", "references-view.findReferences" },
-        { { "n" },      "<leader>r",  "editor.action.rename" },
-        { { "n" },      "<leader>d",  "workbench.action.debug.start" },
-        { { "n" },      "<leader>k",  "editor.debug.action.toggleBreakpoint" },
-        { { "n" },      "<leader>b",  "workbench.action.tasks.build" },
-        { { "n" },      "<leader>x",  "workbench.action.tasks.test" },
-        { { "n" },      "gl",         "editor.action.revealDefinitionAside" },
-        { { "n" },      "gd",         "editor.action.revealDefinition" },
-        { { "n" },      "gi",         "editor.action.peekImplementation" },
-        { { "n" },      "gt",         "editor.action.peekTypeDefinition" },
-        { { "n" },      "w",          "cursorWordPartRight" },
-        { { "n" },      "b",          "cursorWordPartLeft" },
-        { { "n" },      "]d",         "editor.action.marker.nextInFiles" },
-        { { "n" },      "[d",         "editor.action.marker.prevInFiles" },
-        { { "n" },      "]c",         "editor.action.dirtydiff.next" },
-        { { "n" },      "[c",         "editor.action.dirtydiff.previous" },
-        { { "n" },      "]e",         "workbench.action.compareEditor.nextChange" },
-        { { "n" },      "[e",         "workbench.action.compareEditor.previousChange" },
-        { { "n", "v" }, "]f",         "search.action.focusNextSearchResult" },
-        { { "n", "v" }, "[f",         "search.action.focusPreviousSearchResult" },
-        { { "n" },      "<Tab>",      "workbench.action.nextEditorInGroup" },
-        { { "n" },      "<S-Tab>",    "workbench.action.previousEditorInGroup" },
-        { { "n" },      "<leader>g",  "currentBranchInfo.focus" },
-        { { "n" },      "<leader>tt", "testing.runAtCursor" },
-        { { "n" },      "<leader>ta", "testing.runAll" },
-        { { "n" },      "<leader>tf", "testing.runCurrentFile" },
-        { { "n" },      "<leader>s",  "workbench.action.showAllSymbols" },
-        { { "v" },      "<leader>p",  "PowerShell.RunSelection" },
-        { { "n" },      "<leader>a",  "git.diff.stageHunk" },
-        { { "v" },      "<leader>a",  "git.stageSelectedRanges" },
-        { { "v" },      "<leader>u",  "git.unstageSelectedRanges" },
-    }
-
-    for _, mapping in ipairs(mappings) do
-        local mode, key, command = mapping[1], mapping[2], mapping[3]
-        vim.keymap.set(mode, key, function()
-            vim.fn.VSCodeNotify(command)
-        end, opts)
-    end
-    vim.o.cmdheight = 1000
+    require('config.vscode')
 else
     local mappings = {
-        { { "n" },      "<leader>sv", ":vsplit<CR>" },    -- Split Vertically
-        { { "n" },      "<leader>sh", ":split<CR>" },     -- Split Horizontally
+        { { "n" },      "<leader>sv", ":vsplit<CR>" },          -- Split Vertically
+        { { "n" },      "<leader>sh", ":split<CR>" },           -- Split Horizontally
         { { "n" },      "<leader>sm", ":MaximizerToggle<CR>" }, -- Toggle Minimize
         { { "n" },      "-",          "<cmd>Oil --float<CR>" },
         { { "v", "n" }, "<C-s>",      ":w<CR>" },
@@ -150,16 +105,7 @@ else
         local mode, key, command = mapping[1], mapping[2], mapping[3]
         vim.keymap.set(mode, key, command, opts)
     end
-
-    vim.pack.add {
-        'https://github.com/stevearc/oil.nvim',
-    }
-
-    require("oil").setup()
-
-    vim.cmd.colorscheme("catppuccin")
 end
-
 
 -- ============================================================================
 -- USER COMMANDS
@@ -209,7 +155,7 @@ vim.api.nvim_create_user_command('GitWebUiUrlCopy', function(arg)
 
     -- Convert file to directory
     local dir = info.path:gsub("[/\\]+$", "") -- strip trailing slash
-    dir = vim.fn.fnamemodify(dir, ":h")    -- get directory
+    dir = vim.fn.fnamemodify(dir, ":h")       -- get directory
 
     local line_start = arg.line1
     local line_end = arg.line2
@@ -246,7 +192,8 @@ vim.api.nvim_create_user_command('GitWebUiUrlCopy', function(arg)
 
     local url = ''
     if string.match(git_origin, 'gitlab') then
-        for host, user, project in string.gmatch(git_origin, 'git@([^:]+):(.+)/([^/]+).git') do
+        for host, user, project in string.gmatch(git_origin, 'git@([^:]+):(.+)/([^/]+)') or string.gmatch(git_origin, 'git@([^:]+):(.+)/([^/]+).git') do
+            project = string.gsub(project, ".git", "")
             url = 'http://' ..
                 host ..
                 '/' ..

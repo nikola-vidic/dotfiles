@@ -104,7 +104,22 @@
         "when": "terminalFocus"
     },
     {
+        "key": "ctrl+k",
+        "command": "search.action.focusQueryEditorWidget",
+        "when": "inSearchEditor"
+    },
+    {
         "key": "ctrl+j",
-        "command": "-workbench.action.togglePanel"
+        "command": "search.focus.previousInputBox",
+        "when": "inSearchEditor && searchInputBoxFocus"
+    },
+    {
+        "key": "ctrl+shift+g",
+        "command": "workbench.scm.focus"
+    },
+    {
+        "key": "ctrl+shift+g",
+        "command": "-workbench.view.scm",
+        "when": "workbench.scm.active"
     }
 ]
