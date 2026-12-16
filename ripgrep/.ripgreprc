@@ -1,0 +1,6 @@
+--glob=!.git/*
+--glob=!node_module/*
+--glob=!bin/*
+--glob=!obj/*
+--vimgrep
+-i

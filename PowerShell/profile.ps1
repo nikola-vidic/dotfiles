@@ -18,6 +18,8 @@ $env:FZF_CTRL_T_OPTS = "--preview='bat --color=always  {}'"
 $env:FZF_ALT_C_COMMAND = 'fd --type d . --exclude "Visual Studio 2022" --exclude "Virtual Machines"'
 $env:FZF_DEFAULT_OPTS = "--extended --multi --inline-info --cycle --layout=reverse --min-height 80 --bind='f2:toggle-preview'"
 
+$env:RIPGREP_CONFIG_PATH = "$env:USERPROFILE\.config\dotfiles\ripgrep\.ripgreprc"
+
 Invoke-Expression (&starship init powershell)
 
 function Invoke-Eza() {
