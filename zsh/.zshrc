@@ -32,6 +32,10 @@ alias en="trans :en"
 alias sr="trans :sr"
 alias dotfiles="code ~/.config/dotfiles"
 
+alias ls='eza -l --header --absolute --group-directories-first'
+alias la='eza -la --header --absolute --group-directories-first'
+alias ll='eza -la --header --absolute --group-directories-first'
+
 bindkey '\t' menu-complete
 
 # fzf
