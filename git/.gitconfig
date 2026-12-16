@@ -1,6 +1,7 @@
 [user]
 	name = nidzo
 	email = 16163816+ndz-v@users.noreply.github.com
+	signingkey = ~/.ssh/id_rsa.pub
 [core]
     autocrlf = false
     editor = code --wait
@@ -52,3 +53,11 @@
     sort = -committerdate
 [log]
     date = iso
+# [url "git@gitlab.dev.de.uhlmann-net.de:"]
+#     insteadOf = http://gitlab.dev.de.uhlmann-net.de/
+[commit]
+	gpgsign = true
+[gpg]
+	format = ssh
+[maintenance]
+	strategy = geometric

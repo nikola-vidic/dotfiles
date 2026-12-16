@@ -2,6 +2,7 @@
     "extensions.experimental.affinity": {
         "asvetliakov.vscode-neovim": 1
     },
+    "extensions.autoUpdate": "off",
     // editor
     "editor.fontSize": 12,
     "editor.cursorBlinking": "solid",
@@ -13,20 +14,24 @@
     "editor.smoothScrolling": true,
     "editor.wordWrap": "off",
     "editor.wordWrapColumn": 1000,
-    "editor.unicodeHighlight.includeComments": true,
     "editor.unicodeHighlight.nonBasicASCII": true,
-    "editor.fontFamily": "Hack Nerd Font Mono",
+    "editor.unicodeHighlight.invisibleCharacters": true,
+    "editor.unicodeHighlight.ambiguousCharacters": true,
+    "editor.fontFamily": "JetBrains Mono",
     "editor.cursorSurroundingLines": 10,
     "editor.cursorSmoothCaretAnimation": "on",
     "editor.autoClosingBrackets": "always",
     "editor.guides.indentation": true,
     "editor.renderWhitespace": "all",
     "editor.accessibilitySupport": "off",
-    "editor.lineNumbers": "relative",
+    "editor.lineNumbers": "on",
     "editor.largeFileOptimizations": false,
+    "editor.textMateWebAssembly": true,
+    "editor.experimentalGpuAcceleration": "on",
     // diffEditor
     "diffEditor.ignoreTrimWhitespace": false,
     "diffEditor.renderSideBySide": true,
+    "diffEditor.diffAlgorithm": "advanced-wasm",
     "explorer.incrementalNaming": "smart",
     "explorer.compactFolders": false,
     //  files
@@ -39,6 +44,14 @@
         "**/{tasks,files,defualts,meta,playbooks}/*.yml": "ansible",
         "**/sctest/**/template**.txt": "jinja-py",
         "**/sctest/**/template**.html": "jinja-html",
+        "code-stdin-*": "log",
+    },
+    "files.exclude": {
+        // ".coverage**": true,
+        ".pytest_cache": true,
+        ".ruff_cache": true,
+        "**/__pycache__": true,
+        "**/*.lscache": true,
     },
     // appearance
     // "window.commandCenter": false,
@@ -58,6 +71,8 @@
     "workbench.colorTheme": "Light+",
     "workbench.list.smoothScrolling": true,
     "workbench.secondarySideBar.defaultVisibility": "hidden",
+    "workbench.settings.editor": "json",
+    "workbench.tree.renderIndentGuides": "always",
     // terminal
     "terminal.integrated.showExitAlert": false,
     "terminal.integrated.tabs.enabled": false,
@@ -79,7 +94,6 @@
     // chat and ai features
     "chat.disableAIFeatures": true,
     // other
-    "better-todo-tree.highlights.enabled": false,
     "gitlab.real-timeSecurityScan.scanFileOnSave": false,
     "gitlab.duoChat.enabled": false,
     "gitlab.duoCodeSuggestions.enabled": false,
@@ -100,14 +114,19 @@
     "powershell.codeFormatting.useCorrectCasing": true,
     "powershell.codeFormatting.autoCorrectAliases": true,
     "powershell.codeFormatting.ignoreOneLineBlock": false,
-    "powershell.pester.useLegacyCodeLens": false,
     "powershell.integratedConsole.suppressStartupBanner": true,
     "powershell.integratedConsole.showOnStartup": false,
     "powershell.integratedConsole.startInBackground": true,
-    "powershell.pester.codeLens": false,
     "powershell.integratedConsole.focusConsoleOnExecute": false,
     "powershell.scriptAnalysis.enable": true,
     "powershell.analyzeOpenDocumentsOnly": true,
+    "powershell.promptToUpdatePowerShell": false,
+    "powershell.pester.outputVerbosity": "Detailed",
+    "powershell.pester.useLegacyCodeLens": false,
+    "powershell.pester.codeLens": false,
+    "[powershell]": {
+        "editor.semanticHighlighting.enabled": true
+    },
     // rust
     "rust-analyzer.inlayHints.typeHints.enable": false,
     "rust-analyzer.inlayHints.chainingHints.enable": false,
@@ -119,6 +138,8 @@
     "rust-analyzer.check.command": "clippy",
     "rust-analyzer.testExplorer": true,
     "rust-analyzer.cargo.targetDir": "target/analyzer",
+    "rust-analyzer.runnables.askBeforeUpdateTest": false,
+    "rust-analyzer.rustfmt.rangeFormatting.enable": true,
     "rust-analyzer.cargo.extraEnv": {
         "RUSTC_BOOTSTRAP": "1"
     },
@@ -133,13 +154,10 @@
     "ty.inlayHints.callArgumentNames": false,
     "python.analysis.typeCheckingMode": "standard",
     "python.analysis.enableParallelIndexing": true,
+    "python.analysis.supportDocstringTemplate": true,
+    "python.analysis.supportRestructuredText": true,
     // yaml
     "[yaml]": {
-        "editor.formatOnPaste": true,
-        "editor.formatOnSave": true,
-        "editor.tabSize": 2
-    },
-    "[ansible]": {
         "editor.formatOnPaste": true,
         "editor.formatOnSave": true,
         "editor.tabSize": 2
@@ -157,28 +175,14 @@
     "[shellscript]": {
         "editor.defaultFormatter": "mads-hartmann.bash-ide-vscode"
     },
-    "workbench.settings.editor": "json",
-    "todo-tree.highlights.enabled": false,
-    // files
+    // xml
     "[xml]": {
         "editor.defaultFormatter": "redhat.vscode-xml"
     },
     "errorLens.enabled": true,
-    "files.exclude": {
-        // ".coverage**": true,
-        ".pytest_cache": true,
-        ".ruff_cache": true,
-        "**/__pycache__": true,
-        "**/*.lscache": true,
-    },
+    // misc
     "screencastMode.verticalOffset": 5,
-    "ansible.lightspeed.enabled": false,
-    "ansible.lightspeed.suggestions.enabled": false,
     "debug.breakpointsView.presentation": "tree",
-    "rust-analyzer.runnables.askBeforeUpdateTest": false,
-    "xml.symbols.maxItemsComputed": 10000,
-    "workbench.tree.renderIndentGuides": "always",
-    "rust-analyzer.rustfmt.rangeFormatting.enable": true,
     "versionlens.dotnet.nuget.sources": [
         "http://gitlab.dev.de.uhlmann-net.de/api/v4/projects/810/packages/nuget/index.json",
         "http://gitlab.dev.de.uhlmann-net.de/api/v4/projects/811/packages/nuget/index.json",
@@ -187,49 +191,16 @@
         "https://pkgs.dev.azure.com/uhlmann/_packaging/UHLMANN%40Local/nuget/v3/index.json",
     ],
     "versionlens.dotnet.files": "**/*.{csproj,fsproj,targets,props,vcxproj}",
-    "xml.format.maxLineWidth": 200,
-    "yaml.format.printWidth": 180,
-    "sarif-viewer.connectToGithubCodeScanning": "off",
-    "json.schemaDownload.trustedDomains": {
-        "http://json.schemastore.org/sarif-2.1.0": true,
-        "https://developer.microsoft.com/json-schemas/": true,
-        "https://json-schema.org/": true,
-        "https://json.schemastore.org/": true,
-        "https://raw.githubusercontent.com/devcontainers/spec/": true,
-        "https://raw.githubusercontent.com/microsoft/vscode/": true,
-        "https://schemastore.azurewebsites.net/": true,
-        "https://www.schemastore.org/": true
-    },
-    "yaml.schemas": {
-        "https://gitlab.com/gitlab-org/gitlab-foss/-/raw/master/app/assets/javascripts/editor/schema/ci.json": [
-            "file:///**/.gitlab/{!changelog_config,coverage*,mr*,quality,release,sast}.yml",
-            "file:///**/ansible-ci-includes/{template,collection,ansible}.yml",
-            "file:///**/devices-ci-includes/**/*.yml",
-            "file:///**/aladin-ci-includes/**/**/*.yml",
-            "file:///**/**/.gitlab/sast.yml",
-        ]
-    },
-    "extensions.autoUpdate": "off",
-    "python.analysis.supportDocstringTemplate": true,
-    "python.analysis.supportRestructuredText": true,
-    "diffEditor.maxComputationTime": 0,
     // dotnet
-    "dotnet.testWindow.enableTestExplorerDiff": true,
-    "dotnet.projectsystem.useNewMemoryOptimization": true,
-    "dotnet.projectsystem.enableLanguageServiceCache": true,
     "dotnet.projectsystem.cacheInProjectFolder": true,
-    "dotnet.testWindow.enableNextTest": false,
     "dotnet.projects.enableAutomaticRestore": false,
     "dotnet.preferCSharpExtension": false,
     // testing
     "testing.coverageToolbarEnabled": true,
     "testing.resultsView.layout": "treeLeft",
-    "testing.defaultGutterClickAction": "runWithCoverage",
-    "ansible.validation.lint.arguments": "-c /home/vidic_n/.ansible-lint",
-    "chat.viewSessions.orientation": "stacked",
+    "testing.defaultGutterClickAction": "run",
+    // search
     "search.mode": "newEditor",
-    "powershell.promptToUpdatePowerShell": false,
-    "yaml.format.singleQuote": true,
     "search.searchOnType": false,
     "search.searchEditor.focusResultsOnSearch": true,
 }

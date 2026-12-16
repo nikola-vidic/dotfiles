@@ -58,7 +58,7 @@ vim.opt.splitright = true
 vim.opt.splitbelow = true
 
 -- Minimal number of screen lines to keep above and below the cursor.
-vim.opt.scrolloff = 10
+-- vim.opt.scrolloff = 10
 --
 -- Performance improvements
 vim.opt.synmaxcol = 300  -- Syntax highlighting limit
@@ -228,3 +228,37 @@ vim.api.nvim_create_user_command('GitWebUiUrlCopy', function(arg)
     -- Copy to clipboard.
     vim.fn.setreg('+', url)
 end, { force = true, range = true, nargs = 0, desc = 'Copy to clipboard a URL to a git webui for the current line' })
+
+local function search_web(text)
+    local query = text:gsub("^%s+", ""):gsub("%s+$", "")
+    if query == "" then
+        vim.notify("No text selected", vim.log.levels.WARN)
+        return
+    end
+
+    local encoded = query:gsub("([^%w%-_%.~])", function(char)
+        return string.format("%%%02X", char:byte())
+    end)
+    local url = "https://www.google.com/search?q=" .. encoded
+
+    if vim.g.vscode then
+        require("vscode").eval_async(
+            "await vscode.env.openExternal(vscode.Uri.parse(args.url))",
+            { args = { url = url } }
+        )
+    else
+        local ok, err = vim.ui.open(url)
+        if not ok then
+            vim.notify(err or "Could not open browser", vim.log.levels.ERROR)
+        end
+    end
+end
+
+vim.keymap.set("v", "<leader>s", function()
+    local lines = vim.fn.getregion(
+        vim.fn.getpos("v"),
+        vim.fn.getpos("."),
+        { type = vim.fn.mode() }
+    )
+    search_web(table.concat(lines, "\n"))
+end, { desc = "Search selection in browser" })
